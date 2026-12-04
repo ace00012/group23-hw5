@@ -83,9 +83,9 @@ int main()
 		if(c_alive) c_wins++;
 	}
 	// calculate win percentages
-	double a_win_percent = round((a_wins/10000.0) * 100) / 100;
-	double b_win_percent = round((b_wins/10000.0) * 100) / 100;
-	double c_win_percent = round((c_wins/10000.0) * 100) / 100;
+	double a_win_percent = round((a_wins/10000.0) * 100);
+	double b_win_percent = round((b_wins/10000.0) * 100);
+	double c_win_percent = round((c_wins/10000.0) * 100);
 	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent << "%\n";
 	cout << "Bob won " << b_wins << "/10000 duels or " << b_win_percent << "%\n";
 	cout << "Charlie won " << c_wins << "/10000 duels or " << c_win_percent << "%\n";
@@ -116,9 +116,9 @@ int main()
 		if(c_alive) c_wins++;
 	}
 	// calculate win percentages
-	a_win_percent = round((a_wins/10000.0) * 100) / 100;
-	b_win_percent = round((b_wins/10000.0) * 100) / 100;
-	c_win_percent = round((c_wins/10000.0) * 100) / 100;
+	a_win_percent = round((a_wins/10000.0) * 100);
+	b_win_percent = round((b_wins/10000.0) * 100);
+	c_win_percent = round((c_wins/10000.0) * 100);
 	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent << "%\n";
 	cout << "Bob won " << b_wins << "/10000 duels or " << b_win_percent << "%\n";
 	cout << "Charlie won " << c_wins << "/10000 duels or " << c_win_percent << "%\n";
