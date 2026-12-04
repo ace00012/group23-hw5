@@ -15,6 +15,18 @@ using namespace std;
 */
 bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive);
 
+// Aaron shoots (strategy 1)
+void Aaron_shoots1(bool& B_alive, bool& C_alive);
+
+// Bob shoots
+void Bob_shoots(bool& A_alive, bool& C_alive);
+
+// Charlie shoots
+void Charlie_shoots(bool& A_alive, bool& B_alive);
+
+// Aaron shoots (strategy 2)
+void Aaron_shoots2(bool& B_alive, bool& C_alive);
+
 
 
 /*
@@ -34,6 +46,26 @@ int main()
 // implementation of at_least_two_alive()
 bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {
   
+}
+
+// implementation of Aaron_shoots1()
+void Aaron_shoots1(bool& B_alive, bool& C_alive) {
+
+}
+
+// implementation of Bob_shoots()
+void Bob_shoots(bool& A_alive, bool& C_alive) {
+
+}
+
+// implementation of Charlie_shoots()
+void Charlie_shoots(bool& A_alive, bool& B_alive) {
+
+}
+
+// implementation of Aaron_shoots2()
+void Aaron_shoots2(bool& B_alive, bool& C_alive) {
+
 }
 
 //implementation of the test driver for at_least_two_alive()
