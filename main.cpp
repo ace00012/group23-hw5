@@ -238,7 +238,7 @@ void test_Aaron_shoots1(void) {
   if(c_alive) {
     cout << "Aaron misses.\n";
   } else {
-    cout << "Charlie is dead.\n".
+    cout << "Charlie is dead.\n";
   }
 
   cout << "Case 2: Bob dead, Charlie alive\nAaron is shooting at Charlie\n";
@@ -248,7 +248,7 @@ void test_Aaron_shoots1(void) {
   if(c_alive) {
     cout << "Aaron misses.\n";
   } else {
-    cout << "Charlie is dead.\n".
+    cout << "Charlie is dead.\n";
   }
 
   cout << "Case 3: Bob alive, Charlie dead\nAaron is shooting at Bob\n";
@@ -258,7 +258,7 @@ void test_Aaron_shoots1(void) {
   if(b_alive) {
     cout << "Aaron misses.\n";
   } else {
-    cout << "Bob is dead.\n".
+    cout << "Bob is dead.\n";
   }
   
 }
@@ -277,7 +277,7 @@ void test_Bob_shoots(void) {
   if(c_alive) {
     cout << "Bob misses.\n";
   } else {
-    cout << "Charlie is dead.\n".
+    cout << "Charlie is dead.\n";
   }
 
   cout << "Case 2: Aaron dead, Charlie alive\nBob is shooting at Charlie\n";
@@ -287,7 +287,7 @@ void test_Bob_shoots(void) {
   if(c_alive) {
     cout << "Bob misses.\n";
   } else {
-    cout << "Charlie is dead.\n".
+    cout << "Charlie is dead.\n";
   }
 
   cout << "Case 3: Aaron alive, Charlie dead\nBob is shooting at Aaron\n";
@@ -297,7 +297,7 @@ void test_Bob_shoots(void) {
   if(a_alive) {
     cout << "Bob misses.\n";
   } else {
-    cout << "Aaron is dead.\n".
+    cout << "Aaron is dead.\n";
   }
   
 }
@@ -353,7 +353,7 @@ void test_Aaron_shoots2(void) {
   if(b_alive) {
     cout << "Aaron misses.\n";
   } else {
-    cout << "Charlie is dead.\n".
+    cout << "Charlie is dead.\n";
   }
 
   cout << "Case 3: Bob alive, Charlie dead\n";
@@ -363,7 +363,7 @@ void test_Aaron_shoots2(void) {
   if(b_alive) {
     cout << "Aaron misses.\n";
   } else {
-    cout << "Bob is dead.\n".
+    cout << "Bob is dead.\n";
   }
   
 }
