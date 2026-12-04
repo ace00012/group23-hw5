@@ -47,11 +47,11 @@ int main()
    srand(time(0));
 
    // run unit tests
-   test_at_least_two_alive(void);
-   test_Aaron_shoots1(void);
-   test_Bob_shoots(void);
-   test_Charlie_shoots(void);
-   test_Aaron_shoots2(void);
+   test_at_least_two_alive();
+   test_Aaron_shoots1();
+   test_Bob_shoots();
+   test_Charlie_shoots();
+   test_Aaron_shoots2();
 
 	// test strategy 1
 	cout << "\nReady to test strategy 1:\n";
