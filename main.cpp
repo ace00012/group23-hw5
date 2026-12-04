@@ -346,7 +346,7 @@ void test_Aaron_shoots2(void) {
   assert(true == b_alive && c_alive);
   cout << "Bob and Charlie are both still alive.\n";
 
-  cout << "Case 2: Bob dead, Charlie alive\n";
+  cout << "Case 2: Bob dead, Charlie alive\nAaron is shooting at Charlie\n";
   b_alive = false;
   c_alive = true;
   Aaron_shoots2(b_alive, c_alive);
@@ -356,7 +356,7 @@ void test_Aaron_shoots2(void) {
     cout << "Charlie is dead.\n";
   }
 
-  cout << "Case 3: Bob alive, Charlie dead\n";
+  cout << "Case 3: Bob alive, Charlie dead\nAaron is shooting at Bob\n";
   b_alive = true;
   c_alive = false;
   Aaron_shoots2(b_alive, c_alive);
