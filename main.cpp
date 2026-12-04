@@ -125,9 +125,9 @@ int main()
 
 	// evaluate the two strategies
 	if(a_win_percent1 > a_win_percent2) {
-		cout << "Strategy 1 is better than strategy 2.";
+		cout << "\nStrategy 1 is better than strategy 2.\n";
 	} else {
-		cout << "Strategey 2 is better than strategy 1.";
+		cout << "\nStrategy 2 is better than strategy 1.\n";
 	}
 }
 
