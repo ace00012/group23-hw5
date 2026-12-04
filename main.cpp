@@ -40,22 +40,43 @@ void test_at_least_two_alive(void);
 
 int main()
 {
-  
+   // initialize random number generator
+   srand(time(0));
 }
 
 // implementation of at_least_two_alive()
 bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {
-  
+  return (a_alive && b_alive || a_alive && c_alive || b_alive && c_alive);
 }
 
 // implementation of Aaron_shoots1()
 void Aaron_shoots1(bool& B_alive, bool& C_alive) {
-
+   // Charlie is more accurate, target him first
+   if(C_alive) {
+      if(rand()%3 == 1) {
+         C_alive = false;   // Aaron has 1/3 chance of hitting
+      }
+   } else if(B_alive) {
+      // otherwise, target Bob
+      if(rand()%3 == 1) {
+         B_alive = false;   // Aaron has 1/3 chance of hitting
+      }
+   }
 }
 
 // implementation of Bob_shoots()
 void Bob_shoots(bool& A_alive, bool& C_alive) {
-
+   // Charlie is more accurate, target him first
+   if(C_alive) {
+      if(rand()%2 == 1) {
+         C_alive = false;
+      }
+   }   else if(A_alive) {
+      // otherwise, target Aaron
+      if(rand()%2 == 1) {
+         A_alive = false;
+      }
+   }
 }
 
 // implementation of Charlie_shoots()
