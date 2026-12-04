@@ -63,6 +63,9 @@ int main()
 	bool b_alive = true;
 	bool c_alive = true;
 	for(int i=0; i<10000; i++) {
+		a_alive = true;
+		b_alive = true;
+		c_alive = true;
 		while(at_least_two_alive(a_alive, b_alive, c_alive)) {
 			if(a_alive) {
 				Aaron_shoots1(b_alive, c_alive);	// Aaron shoots first
@@ -92,10 +95,10 @@ int main()
 	a_wins = 0;
 	b_wins = 0;
 	c_wins = 0;
-	a_alive = true;
-	b_alive = true;
-	c_alive = true;
 	for(int i=0; i<10000; i++) {
+		a_alive = true;
+		b_alive = true;
+		c_alive = true;
 		while(at_least_two_alive(a_alive, b_alive, c_alive)) {
 			if(a_alive) {
 				Aaron_shoots2(b_alive, c_alive);	// Aaron shoots first (intentionally miss first shot)
