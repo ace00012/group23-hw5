@@ -34,14 +34,90 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive);
 */
 void test_at_least_two_alive(void);
 
-// add more prototypes for other test drivers below
+void test_Aaron_shoots1(void);
+void test_Bob_shoots(void);
+void test_Charlie_shoots(void);
+void test_Aaron_shoots2(void);
 
 
 
 int main()
 {
-   // initialize random number generator
+// initialize random number generator
    srand(time(0));
+
+   // run unit tests
+   test_at_least_two_alive(void);
+   test_Aaron_shoots1(void);
+   test_Bob_shoots(void);
+   test_Charlie_shoots(void);
+   test_Aaron_shoots2(void);
+
+	// test strategy 1
+	cout << "\nReady to test strategy 1:\n";
+	int a_wins = 0;
+	int b_wins = 0;
+	int c_wins = 0;
+	bool a_alive = true;
+	bool b_alive = true;
+	bool c_alive = true;
+	for(int i=0; i<10000; i++) {
+		while(at_least_two_alive(a_alive, b_alive, c_alive)) {
+			if(a_alive) {
+				Aaron_shoots1(b_alive, c_alive);	// Aaron shoots first
+			}
+			if(b_alive) {
+				Bob_shoots(a_alive, c_alive);		// Bob shoots second
+			}
+			if(c_alive) {
+				Charlie_shoots(a_alive, b_alive);	// Charlie shoots third
+			}
+		}
+		// only one left, give a win to the winner
+		if(a_alive) a_wins++;
+		if(b_alive) b_wins++;
+		if(c_alive) c_wins++;
+	}
+	// calculate win percentages
+	double a_win_percent = a_wins/10000;
+	double b_win_percent = b_wins/10000;
+	double c_win_percent = c_wins/10000;
+	cout << fixed << setprecision(2) << "Aaron won " + a_wins + "/10000 duels or " a_win_percent + "%\n";
+	cout << fixed << setprecision(2) << "Bob won " + b_wins + "/10000 duels or " b_win_percent + "%\n";
+	cout << fixed << setprecision(2) << "Charlie won " + c_wins + "/10000 duels or " c_win_percent + "%\n";
+
+	// test strategy 2
+	cout << "\nReady to test strategy 2:\n";
+	a_wins = 0;
+	b_wins = 0;
+	c_wins = 0;
+	a_alive = true;
+	b_alive = true;
+	c_alive = true;
+	for(int i=0; i<10000; i++) {
+		while(at_least_two_alive(a_alive, b_alive, c_alive)) {
+			if(a_alive) {
+				Aaron_shoots2(b_alive, c_alive);	// Aaron shoots first (intentionally miss first shot)
+			}
+			if(b_alive) {
+				Bob_shoots(a_alive, c_alive);		// Bob shoots second
+			}
+			if(c_alive) {
+				Charlie_shoots(a_alive, b_alive);	// Charlie shoots third
+			}
+		}
+		// only one left, give a win to the winner
+		if(a_alive) a_wins++;
+		if(b_alive) b_wins++;
+		if(c_alive) c_wins++;
+	}
+	// calculate win percentages
+	double a_win_percent = a_wins/10000;
+	double b_win_percent = b_wins/10000;
+	double c_win_percent = c_wins/10000;
+	cout << fixed << setprecision(2) << "Aaron won " + a_wins + "/10000 duels or " a_win_percent + "%\n";
+	cout << fixed << setprecision(2) << "Bob won " + b_wins + "/10000 duels or " b_win_percent + "%\n";
+	cout << fixed << setprecision(2) << "Charlie won " + c_wins + "/10000 duels or " c_win_percent + "%\n";
 }
 
 // implementation of at_least_two_alive()
@@ -146,3 +222,59 @@ void test_at_least_two_alive(void) {
   assert(false == at_least_two_alive(false, false, false));
   cout << "Case passed...\n";
 }
+
+//implementation of the test driver for Aaron_shoots1()
+void test_Aaron_shoots1(void) {
+  cout << "Unit Testing 2: Function - Aaron_shoots1(B_alive, C_alive)\n";
+
+  cout << "Case 1: Bob alive, Charlie alive\n";
+  assert(true == Aaron_shoots1(true, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Bob dead, Charlie alive\n";
+  assert(true == Aaron_shoots1(false, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Bob alive, Charlie dead\n";
+  assert(true == Aaron_shoots1(true, false));
+  cout << "Case passed...\n";
+  
+}
+
+//implementation of the test driver for Bob_shoots()
+void test_Bob_shoots(void) {
+  cout << "Unit Testing 2: Function - Bob_shoots(A_alive, C_alive)\n";
+
+  cout << "Case 1: Aaron alive, Charlie alive\n";
+  assert(true == Bob_shoots(true, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Aaron dead, Charlie alive\n";
+  assert(true == Bob_shoots(false, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Aaron alive, Charlie dead\n";
+  assert(true == Bob_shoots(true, false));
+  cout << "Case passed...\n";
+  
+}
+
+//implementation of the test driver for Charlie_shoots()
+void test_Charlie_shoots(void) {
+  cout << "Unit Testing 2: Function - Charlie_shoots(A_alive, B_alive)\n";
+
+  cout << "Case 1: Aaron alive, Bob alive\n";
+  assert(true == Charlie_shoots(true, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Aaron dead, Bob alive\n";
+  assert(true == Charlie_shoots(false, true));
+  cout << "Case passed...\n";
+
+  cout << "Case 2: Aaron alive, Bob dead\n";
+  assert(true == Charlie_shoots(true, false));
+  cout << "Case passed...\n";
+  
+}
+
+
