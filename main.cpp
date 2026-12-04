@@ -83,10 +83,10 @@ int main()
 		if(c_alive) c_wins++;
 	}
 	// calculate win percentages
-	double a_win_percent = round((a_wins/10000.0) * 10000) / 100;
+	double a_win_percent1 = round((a_wins/10000.0) * 10000) / 100;
 	double b_win_percent = round((b_wins/10000.0) * 10000) / 100;
 	double c_win_percent = round((c_wins/10000.0) * 10000) / 100;
-	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent << "%\n";
+	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent1 << "%\n";
 	cout << "Bob won " << b_wins << "/10000 duels or " << b_win_percent << "%\n";
 	cout << "Charlie won " << c_wins << "/10000 duels or " << c_win_percent << "%\n";
 
@@ -116,12 +116,19 @@ int main()
 		if(c_alive) c_wins++;
 	}
 	// calculate win percentages
-	a_win_percent = round((a_wins/10000.0) * 10000) / 100;
+	double a_win_percent2 = round((a_wins/10000.0) * 10000) / 100;
 	b_win_percent = round((b_wins/10000.0) * 10000) / 100;
 	c_win_percent = round((c_wins/10000.0) * 10000) / 100;
-	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent << "%\n";
+	cout << "Aaron won " << a_wins << "/10000 duels or " << a_win_percent2 << "%\n";
 	cout << "Bob won " << b_wins << "/10000 duels or " << b_win_percent << "%\n";
 	cout << "Charlie won " << c_wins << "/10000 duels or " << c_win_percent << "%\n";
+
+	// evaluate the two strategies
+	if(a_win_percent1 > a_win_percent2) {
+		cout << "Strategy 1 is better than strategy 2.";
+	} else {
+		cout << "Strategey 2 is better than strategy 1.";
+	}
 }
 
 // implementation of at_least_two_alive()
